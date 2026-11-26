@@ -1,0 +1,43 @@
+# 构建产物
+artifacts/
+.tmp/
+bin/
+obj/
+*.user
+*.suo
+*.pdb
+
+# 本地配置与事务备份
+/config.json
+.tfwr/
+
+# 密钥与凭据
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+secrets.*
+*.log
+
+# 语言/工具缓存
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+node_modules/
+
+# 编辑器与操作系统
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# 反编译参考与游戏文件
+decompiled/
