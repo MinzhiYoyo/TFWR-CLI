@@ -1,0 +1,8 @@
+{
+  "src": ["src"],
+  "include": ["**/*.py"],
+  "entry": "main.py",
+  "backup_dir": "../.tfwr/backups",
+  "backup_keep": 50,
+  "default_speed": 1.0
+}
