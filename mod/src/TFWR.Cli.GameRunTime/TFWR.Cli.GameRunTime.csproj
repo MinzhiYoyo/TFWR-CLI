@@ -1,0 +1,67 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net46</TargetFramework>
+    <AssemblyName>TFWR.Cli.GameRunTime</AssemblyName>
+    <RootNamespace>TFWR.Cli.GameRunTime</RootNamespace>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Title>TFWR CLI GameRunTime</Title>
+    <Description>Local HTTP bridge for The Farmer Was Replaced CLI.</Description>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GameDir Condition="'$(GameDir)' == '' and '$(TFWR_GAME_DIR)' != ''">$(TFWR_GAME_DIR)</GameDir>
+  </PropertyGroup>
+
+  <Target Name="ValidateGameDir" BeforeTargets="BeforeBuild">
+    <Error Condition="'$(GameDir)' == ''"
+           Text="GameDir is required. Pass -p:GameDir=&quot;&lt;game root&gt;&quot; or set TFWR_GAME_DIR." />
+    <Error Condition="'$(GameDir)' != '' and !Exists('$(GameDir)\BepInEx\core\BepInEx.dll')"
+           Text="BepInEx.dll was not found under '$(GameDir)\BepInEx\core'." />
+    <Error Condition="'$(GameDir)' != '' and !Exists('$(GameDir)\TheFarmerWasReplaced_Data\Managed\Core.dll')"
+           Text="Core.dll was not found under '$(GameDir)\TheFarmerWasReplaced_Data\Managed'." />
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net46" Version="1.0.3" PrivateAssets="all" />
+    <ProjectReference Include="..\TFWR.Cli.GameRunTime.Core\TFWR.Cli.GameRunTime.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(GameDir)\BepInEx\core\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(GameDir)\BepInEx\core\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Core">
+      <HintPath>$(GameDir)\TheFarmerWasReplaced_Data\Managed\Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Utils">
+      <HintPath>$(GameDir)\TheFarmerWasReplaced_Data\Managed\Utils.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameDir)\TheFarmerWasReplaced_Data\Managed\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameDir)\TheFarmerWasReplaced_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>$(GameDir)\TheFarmerWasReplaced_Data\Managed\UnityEngine.ImageConversionModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ScreenCaptureModule">
+      <HintPath>$(GameDir)\TheFarmerWasReplaced_Data\Managed\UnityEngine.ScreenCaptureModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="netstandard">
+      <HintPath>$(GameDir)\TheFarmerWasReplaced_Data\Managed\netstandard.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
